@@ -1,0 +1,14 @@
+admin
+login
+dashboard
+uploads
+images
+css
+js
+api
+backup
+config
+test
+dev
+wp-admin
+phpmyadminwo
