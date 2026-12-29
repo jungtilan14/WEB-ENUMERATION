@@ -1,19 +1,24 @@
 # Web Enumeration X
 
-A modular Python web reconnaissance dashboard for **authorised security assessments**. It evolves the original project from a menu-driven/Tkinter tool into a Streamlit web interface with reusable Python modules.
+A local-first Streamlit reconnaissance console for **authorised security assessments**. The original command-line and Tkinter tools are retained while the web interface is organised into reusable components.
 
-## Features
+## Interface
+- Command-centre home with animated CSS radar, local scan totals and recent assessment history
+- Module-card configuration with a live scan plan
+- Real event terminal and stage tracker driven by scanner callbacks
+- Network relationship graph, service table, web intelligence and security posture panels
+- HTML and JSON evidence exports
+- Local SQLite scan history
+
+## Reconnaissance modules
 - DNS A, AAAA, MX, NS and TXT lookups
-- Wordlist-based subdomain discovery (conservative built-in list)
-- Concurrent TCP checks against a curated common-port list
+- Supplied-label subdomain discovery
+- Concurrent TCP connect checks against a curated common-port list
 - HTTP/HTTPS response inspection
-- Lightweight technology indicators from headers and HTML
-- HTTP security-header presence analysis
-- TLS certificate and expiry inspection
-- Optional directory discovery using a supplied wordlist (maximum 2,000 entries)
-- SQLite scan history
-- Downloadable HTML and JSON reports
-- Unit tests and GitHub Actions CI
+- Heuristic technology indicators
+- Selected HTTP security-header presence checks
+- TLS certificate and expiry inspection on standard HTTPS port 443
+- Optional directory discovery using a supplied wordlist
 
 ## Quick start
 Python 3.10+ is recommended.
@@ -23,35 +28,19 @@ Python 3.10+ is recommended.
     .venv\Scripts\Activate.ps1
     # macOS/Linux
     source .venv/bin/activate
-    pip install -r requirements.txt
-    streamlit run app.py
+    python -m pip install -r requirements.txt
+    python -m streamlit run app.py
 
 Open the local URL printed by Streamlit, normally http://localhost:8501.
 
-## Project structure
-    app.py
-    web_enum/
-      core.py
-      storage.py
-      reporting.py
-      modules/
-        dns_enum.py
-        port_scan.py
-        web_checks.py
-        tls_check.py
-    tests/
+## Testing
 
-## Responsible use
-Run active checks only against assets you own or have explicit written permission to assess. Confirm the authorised scope and follow the owner's rules of engagement. This tool does not exploit vulnerabilities, brute-force credentials, bypass access controls or attempt stealth. Keep concurrency and wordlists modest. Directory discovery does not follow redirects.
+    python -m unittest discover -s tests -v
 
-## Limitations
-- Port checks are TCP-connect observations, not a full service/version scanner.
-- Technology results are heuristic and may be incomplete or incorrect.
-- Missing security headers are not automatically vulnerabilities.
-- TLS inspection checks standard HTTPS port 443.
-- Subdomain discovery uses a conservative built-in wordlist.
-- Scan history is local to the machine running the app.
+## Safety and limitations
+Run active checks only against assets you own or have explicit written permission to assess. Confirm the authorised scope and follow the owner's rules of engagement. The tool does not exploit vulnerabilities, brute-force credentials, bypass access controls or attempt stealth.
 
-## Tests
-    pip install -r requirements.txt pytest
-    pytest -q
+Port checks are TCP-connect observations, not a complete port inventory. The graph links target-level port observations to the domain; it does not claim that each port was independently verified on every resolved IP. Technology results are heuristic. Missing security headers are review prompts, not automatic vulnerability verdicts. Subdomain discovery is limited to supplied labels. TLS inspection checks standard HTTPS port 443.
+
+## Data handling
+Scan history is stored in a local SQLite database. Target-controlled values are escaped in the HTML report and before insertion into custom HTML interface elements. Streamlit's native data renderers are used for structured evidence.
