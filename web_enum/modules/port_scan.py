@@ -1,0 +1,19 @@
+from concurrent.futures import ThreadPoolExecutor,as_completed
+import socket
+COMMON_PORTS={21:"FTP",22:"SSH",23:"Telnet",25:"SMTP",53:"DNS",80:"HTTP",110:"POP3",143:"IMAP",443:"HTTPS",445:"SMB",465:"SMTPS",587:"SMTP submission",993:"IMAPS",995:"POP3S",1433:"MSSQL",1521:"Oracle",3306:"MySQL",3389:"RDP",5432:"PostgreSQL",5900:"VNC",6379:"Redis",8000:"HTTP alternate",8080:"HTTP proxy",8443:"HTTPS alternate",9200:"Elasticsearch",27017:"MongoDB"}
+
+def _check(host:str,port:int,timeout:int):
+    try:
+        with socket.create_connection((host,port),timeout=timeout):
+            return {"port":port,"state":"open","service":COMMON_PORTS.get(port,"unknown")}
+    except (OSError,socket.timeout): return None
+
+def scan_common_ports(host:str,timeout:int=3,workers:int=6,ports:list[int]|None=None)->list[dict]:
+    selected=[p for p in (ports or list(COMMON_PORTS)) if isinstance(p,int) and 1<=p<=65535][:100]
+    found=[]
+    with ThreadPoolExecutor(max_workers=max(1,min(workers,12))) as pool:
+        futures=[pool.submit(_check,host,p,timeout) for p in selected]
+        for future in as_completed(futures):
+            item=future.result()
+            if item: found.append(item)
+    return sorted(found,key=lambda x:x["port"])
