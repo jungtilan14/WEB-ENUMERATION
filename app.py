@@ -11,45 +11,52 @@ init_db()
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#243650;--muted:#91a4bd;--text:#eaf1fb;--cyan:#50e3d2;--blue:#6b9cff;--green:#70e1a1}
-html,body,[class*="css"]{font-family:'Manrope',sans-serif}
-[data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 76% -10%,rgba(39,91,150,.26),transparent 38%),radial-gradient(ellipse at 5% 25%,rgba(29,103,117,.13),transparent 32%),var(--bg);color:var(--text)}
-[data-testid="stHeader"]{background:rgba(8,13,24,.75)}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#0e192a,#0a1220);border-right:1px solid var(--line)}
-[data-testid="stSidebar"]>div{padding-top:1.4rem}
-.block-container{max-width:1500px;padding-top:2rem;padding-bottom:3rem}
-h1,h2,h3{letter-spacing:-.035em;color:var(--text)}
-p, label, .stMarkdown{color:var(--text)}
-small,.muted{color:var(--muted)}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--bg:#070b16;--panel:#0c1425;--panel2:#111e34;--line:#233b5b;--muted:#8da5c3;--text:#eaf6ff;--cyan:#52f4e5;--blue:#438dff;--violet:#a879ff;--green:#64f5ae;--red:#ff557c}
+html,body,[class*="css"]{font-family:'Rajdhani',sans-serif}
+[data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 76% 0%,rgba(26,87,171,.22),transparent 34%),radial-gradient(ellipse at 12% 32%,rgba(26,211,207,.09),transparent 30%),linear-gradient(135deg,#070b16,#090f1e 55%,#080c19);color:var(--text)}
+[data-testid="stAppViewContainer"] .main{background-image:linear-gradient(rgba(82,244,229,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(82,244,229,.025) 1px,transparent 1px);background-size:42px 42px}
+[data-testid="stHeader"]{background:rgba(7,11,22,.82)}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#0b1527,#080e1c);border-right:1px solid #203754}
+[data-testid="stSidebar"]>div{padding-top:1.2rem}
+.block-container{max-width:1500px;padding-top:1.5rem;padding-bottom:3rem}
+h1,h2,h3{letter-spacing:.01em;color:var(--text);font-family:'Rajdhani',sans-serif}
+p,label,.stMarkdown{color:var(--text)}
 .brandmark{display:flex;align-items:center;gap:12px;padding:8px 6px 24px}
-.brandicon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1c5365,#1b3b66);border:1px solid #39778b;display:grid;place-items:center;color:#72f3e3;font-size:23px;box-shadow:0 0 28px rgba(80,227,210,.14)}
-.brandname{font-weight:800;letter-spacing:.08em;font-size:14px;color:#f0f6ff}.brandtag{font-family:'DM Mono';font-size:9px;letter-spacing:.18em;color:#78a2c6;margin-top:3px}
-.eyebrow{font-family:'DM Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
-.hero{position:relative;overflow:hidden;padding:30px 34px;border:1px solid #29445f;border-radius:22px;background:linear-gradient(112deg,rgba(19,43,68,.97),rgba(13,25,43,.96) 60%,rgba(17,49,62,.88));box-shadow:0 18px 55px rgba(0,0,0,.22);margin-bottom:24px}
-.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(80,227,210,.16);border-radius:50%;right:5%;top:-150px;box-shadow:0 0 0 26px rgba(80,227,210,.025),0 0 0 54px rgba(80,227,210,.02)}
-.hero h1{font-size:clamp(28px,3vw,42px);font-weight:800;margin:0;color:#f4f8ff}.hero p{font-size:14px;color:#a9bdd4;margin:10px 0 0;max-width:660px}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{font:10px 'DM Mono';letter-spacing:.08em;border:1px solid #35516d;color:#b9d4e8;padding:7px 10px;border-radius:99px;background:rgba(8,18,32,.35)}
-.section-kicker{font:10px 'DM Mono';letter-spacing:.18em;color:#79a2c4;text-transform:uppercase;margin:0 0 7px}
-.section-title{font-size:21px;font-weight:800;margin:0 0 16px}
-div[data-testid="stMetric"]{background:linear-gradient(145deg,#14243a,#101a2b);border:1px solid #293f5b;padding:17px 18px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
-div[data-testid="stMetricLabel"]{color:#9db3cd!important;font-size:12px}
-div[data-testid="stMetricValue"]{color:#eaf7ff!important;font-weight:800}
-div[data-testid="stMetricDelta"]{font-family:'DM Mono'}
-.stButton>button,.stDownloadButton>button{border-radius:11px;border:1px solid #31516b;background:linear-gradient(120deg,#164c5b,#1b4770);color:#efffff;font-weight:700;min-height:43px;transition:all .18s ease}
-.stButton>button:hover,.stDownloadButton>button:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(80,227,210,.13);color:white;transform:translateY(-1px)}
-button[kind="primary"]{background:linear-gradient(120deg,#087f83,#2367a5)!important;border:1px solid #3eafb0!important}
-input,textarea,[data-baseweb="select"]>div{background:#0e1929!important;border-color:#2a405b!important;border-radius:10px!important;color:#eaf1fb!important}
-[data-testid="stForm"]{background:linear-gradient(145deg,rgba(18,32,51,.9),rgba(12,23,39,.92));border:1px solid var(--line);border-radius:18px;padding:22px}
-[data-testid="stTabs"] button{font-weight:700;color:#91a4bd}
+.brandicon{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#102c4c,#102a39);border:1px solid #3adfd5;display:grid;place-items:center;color:#73fff1;font-size:25px;box-shadow:0 0 12px rgba(82,244,229,.38),inset 0 0 16px rgba(82,244,229,.12);animation:iconPulse 3s ease-in-out infinite}
+.brandname{font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:.08em;font-size:12px;color:#f1fbff}.brandtag{font:9px 'DM Mono';letter-spacing:.16em;color:#72a8d1;margin-top:5px}
+.eyebrow,.section-kicker{font:10px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.section-title{font-size:23px;font-weight:700;margin:0 0 16px}
+.cyber-hero{position:relative;overflow:hidden;padding:32px 36px;border:1px solid #24516b;border-radius:18px;background:linear-gradient(112deg,rgba(10,28,51,.98),rgba(9,20,39,.97) 58%,rgba(12,37,53,.95));box-shadow:0 0 0 1px rgba(82,244,229,.06),0 18px 55px rgba(0,0,0,.28),0 0 36px rgba(38,166,255,.08);margin-bottom:24px}
+.cyber-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(82,244,229,.035) 51%,transparent 53%);background-size:100% 8px;opacity:.4;pointer-events:none}
+.cyber-hero:after{content:"";position:absolute;right:8%;top:-160px;width:340px;height:340px;border:1px solid rgba(82,244,229,.28);border-radius:50%;box-shadow:0 0 0 18px rgba(82,244,229,.035),0 0 0 42px rgba(67,141,255,.035),inset 0 0 55px rgba(82,244,229,.08);animation:orbitGlow 7s ease-in-out infinite}
+.cyber-hero h1{position:relative;z-index:1;font:700 clamp(28px,3.2vw,44px) 'Orbitron',sans-serif;line-height:1.25;margin:8px 0 12px;color:#f1fbff;text-shadow:0 0 22px rgba(82,244,229,.22)}
+.cyber-hero p{position:relative;z-index:1;font-size:16px;color:#a9c4df;margin:0;max-width:700px}
+.hero-meta{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.pill{font:9px 'DM Mono';letter-spacing:.1em;border:1px solid #28536e;color:#9cefe9;padding:7px 11px;border-radius:4px;background:rgba(6,20,36,.72);box-shadow:inset 0 0 12px rgba(82,244,229,.04)}
+.hud-status{position:relative;z-index:1;margin-top:20px;color:#64f5ae;font:10px 'DM Mono';letter-spacing:.13em}
+.hud-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#64f5ae;box-shadow:0 0 12px #64f5ae;margin-right:8px;animation:blink 1.5s infinite}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(16,34,58,.96),rgba(9,19,35,.96));border:1px solid #294765;padding:16px 18px;border-radius:12px;box-shadow:inset 0 0 20px rgba(67,141,255,.035),0 8px 22px rgba(0,0,0,.16)}
+div[data-testid="stMetricLabel"]{color:#9bb9d5!important;font:11px 'DM Mono'}
+div[data-testid="stMetricValue"]{color:#eafaff!important;font:700 28px 'Orbitron',sans-serif}
+.stButton>button,.stDownloadButton>button{border-radius:6px;border:1px solid #2c6a83;background:linear-gradient(110deg,#0b394c,#123b69);color:#eaffff;font:600 13px 'DM Mono';letter-spacing:.04em;min-height:43px;transition:all .2s ease}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(82,244,229,.24);color:white;transform:translateY(-1px)}
+button[kind="primary"]{background:linear-gradient(100deg,#087f87,#1554a0)!important;border:1px solid #51e9dc!important;box-shadow:0 0 18px rgba(40,219,218,.16)}
+input,textarea,[data-baseweb="select"]>div{background:#0a1527!important;border-color:#294765!important;border-radius:6px!important;color:#eaf6ff!important}
+[data-testid="stForm"]{background:linear-gradient(145deg,rgba(13,27,47,.97),rgba(8,17,32,.97));border:1px solid #29415e;border-radius:14px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.16)}
+[data-testid="stTabs"] button{font:600 13px 'DM Mono';color:#8fa9c6}
 [data-testid="stTabs"] button[aria-selected="true"]{color:var(--cyan)!important}
-[data-testid="stDataFrame"],[data-testid="stJson"]{border:1px solid var(--line);border-radius:13px;overflow:hidden}
-hr{border-color:#243650!important}
-div[data-testid="stAlert"]{border-radius:12px}
-.sidebar-status{padding:12px;border:1px solid #253b55;border-radius:12px;background:#101d30;margin-top:20px}
-.sidebar-status span{font:10px 'DM Mono';color:#8fa9c5;letter-spacing:.12em}
-.sidebar-status b{display:block;color:#75e4b0;font-size:12px;margin-top:5px}
-.footer{color:#6f849d;font:10px 'DM Mono';letter-spacing:.1em;padding-top:20px}
+[data-testid="stDataFrame"],[data-testid="stJson"]{border:1px solid #29415e;border-radius:9px;overflow:hidden}
+hr{border-color:#243b59!important}
+div[data-testid="stAlert"]{border-radius:8px}
+.sidebar-status{padding:13px;border:1px solid #27445f;border-radius:9px;background:linear-gradient(120deg,#0d1b2e,#0b1627);margin-top:20px;box-shadow:inset 0 0 18px rgba(82,244,229,.035)}
+.sidebar-status span{font:9px 'DM Mono';color:#8fa9c5;letter-spacing:.15em}
+.sidebar-status b{display:block;color:#64f5ae;font:10px 'DM Mono';margin-top:7px}
+.footer{color:#627f9e;font:9px 'DM Mono';letter-spacing:.12em;padding-top:20px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 12px rgba(82,244,229,.28),inset 0 0 16px rgba(82,244,229,.1)}50%{box-shadow:0 0 22px rgba(82,244,229,.48),inset 0 0 20px rgba(82,244,229,.18)}}
+@keyframes orbitGlow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.045);opacity:1}}
+@media(max-width:800px){.cyber-hero{padding:24px 20px}.cyber-hero:after{right:-180px;opacity:.35}.cyber-hero h1{font-size:27px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -61,16 +68,17 @@ with st.sidebar:
     st.markdown('<div class="footer">LOCAL-FIRST · AUTHORISED TESTING ONLY</div>',unsafe_allow_html=True)
 
 st.markdown("""
-<div class="hero">
- <div class="eyebrow">WEB RECONNAISSANCE / SECURITY POSTURE</div>
- <h1>See your attack surface.<br>Understand your exposure.</h1>
- <p>A focused reconnaissance workspace for mapping domains, services and web security configurations — with clear findings and exportable evidence.</p>
- <div class="hero-meta"><span class="pill">DNS INTELLIGENCE</span><span class="pill">TCP DISCOVERY</span><span class="pill">WEB FINGERPRINTING</span><span class="pill">TLS & HEADERS</span></div>
+<div class="cyber-hero">
+ <div class="eyebrow">[ WEB RECONNAISSANCE / SECURITY POSTURE ]</div>
+ <h1>MAP THE SURFACE.<br>OWN THE INTELLIGENCE.</h1>
+ <p>A reconnaissance command centre for discovering domains, services and web security posture — with evidence you can inspect, compare and export.</p>
+ <div class="hero-meta"><span class="pill">01 / DNS INTELLIGENCE</span><span class="pill">02 / TCP DISCOVERY</span><span class="pill">03 / WEB FINGERPRINTING</span><span class="pill">04 / TLS ANALYSIS</span></div>
+ <div class="hud-status"><span class="hud-dot"></span>SYSTEM ONLINE &nbsp; / &nbsp; LOCAL ASSESSMENT MODE &nbsp; / &nbsp; AUTHORISED TARGETS ONLY</div>
 </div>
 """,unsafe_allow_html=True)
 
 if page=="New assessment":
-    st.markdown('<div class="section-kicker">01 / CONFIGURE</div><div class="section-title">Assessment workspace</div>',unsafe_allow_html=True)
+    st.markdown('<div class="section-kicker">[ 01 ] / MISSION CONFIGURATION</div><div class="section-title">Assessment workspace</div>',unsafe_allow_html=True)
     with st.form("scan_form",border=False):
         st.markdown("**Target**")
         target=st.text_input("Domain or URL",placeholder="example.com  ·  https://example.com",label_visibility="collapsed")
@@ -124,7 +132,7 @@ if page=="New assessment":
             except Exception as exc: st.error(f"Assessment could not be completed: {exc}")
     results=st.session_state.get("last_results")
     if results:
-        st.markdown('<div class="section-kicker">02 / FINDINGS</div><div class="section-title">Assessment overview</div>',unsafe_allow_html=True)
+        st.markdown('<div class="section-kicker">[ 02 ] / INTELLIGENCE OUTPUT</div><div class="section-title">Assessment overview</div>',unsafe_allow_html=True)
         summary=results.get("summary",{})
         x1,x2,x3,x4,x5=st.columns(5)
         x1.metric("Resolved IPs",summary.get("resolved_ips",0))
@@ -146,7 +154,17 @@ if page=="New assessment":
         with tabs[1]:
             st.markdown("**DNS record set**"); st.json(results.get("dns",{}))
             st.markdown("**Discovered subdomains**"); st.dataframe(results.get("subdomains",[]),use_container_width=True,hide_index=True)
-        with tabs[2]: st.dataframe(results.get("ports",[]),use_container_width=True,hide_index=True)
+        with tabs[2]:
+            ports_found=results.get("ports",[])
+            if ports_found:
+                st.markdown("**Service distribution**")
+                service_counts={}
+                for item in ports_found:
+                    service=item.get("service","unknown")
+                    service_counts[service]=service_counts.get(service,0)+1
+                st.bar_chart(service_counts, color="#52F4E5")
+            st.markdown("**Open TCP endpoints**")
+            st.dataframe(ports_found,use_container_width=True,hide_index=True)
         with tabs[3]:
             web=results.get("http",{})
             w1,w2,w3=st.columns(3)
@@ -156,8 +174,13 @@ if page=="New assessment":
             st.markdown("**Technology indicators**"); st.dataframe(results.get("technologies",[]),use_container_width=True,hide_index=True)
             st.markdown("**Discovered paths**"); st.dataframe(results.get("paths",[]),use_container_width=True,hide_index=True)
         with tabs[4]:
+            security=results.get("security_headers",{})
+            present=len(security.get("present",{})); missing=len(security.get("missing",[]))
+            h1,h2=st.columns(2)
+            h1.metric("Headers present",present)
+            h2.metric("Headers not observed",missing)
             l,r=st.columns(2)
-            with l: st.markdown("**HTTP security headers**"); st.json(results.get("security_headers",{}))
+            with l: st.markdown("**HTTP security headers**"); st.json(security)
             with r: st.markdown("**TLS certificate**"); st.json(results.get("tls",{}))
         with tabs[5]: st.json(results)
         d1,d2=st.columns(2)
