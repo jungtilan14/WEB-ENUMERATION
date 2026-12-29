@@ -1,7 +1,4 @@
-<!--
-  WEB ENUMERATION X
-  Local-first reconnaissance console for authorised security assessments.
--->
+<!-- WEB ENUMERATION X | Proprietary source-available project -->
 
 <div align="center">
 
@@ -15,8 +12,8 @@ A cyberpunk-inspired, local-first web reconnaissance workspace built with Python
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-39ff88?style=for-the-badge&logo=python&logoColor=05080d)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Console-22d3ee?style=for-the-badge&logo=streamlit&logoColor=05080d)
-![Security](https://img.shields.io/badge/Use-Authorised%20Testing-ffbf47?style=for-the-badge)
-![License](https://img.shields.io/badge/Status-Educational%20Project-a879ff?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorised%20Testing-ffbf47?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)
 
 </div>
 
@@ -24,9 +21,9 @@ A cyberpunk-inspired, local-first web reconnaissance workspace built with Python
 
 ## > SYSTEM OVERVIEW
 
-Web Enumeration X is a Python-based reconnaissance tool for learning, mapping and reviewing the externally observable surface of web systems. It brings common discovery tasks into one desktop-local dashboard, with structured results, a scan history and exportable evidence.
+Web Enumeration X is a Python-based reconnaissance tool for learning, mapping and reviewing the externally observable surface of web systems. It brings common discovery tasks into one local dashboard, with structured results, scan history and exportable evidence.
 
-```text
+~~~text
 ┌──────────────────────────────────────────────────────────────────┐
 │  WEB ENUMERATION X                                    LOCAL MODE  │
 ├──────────────────────────────────────────────────────────────────┤
@@ -42,9 +39,9 @@ Web Enumeration X is a Python-based reconnaissance tool for learning, mapping an
 │                                                                  │
 │  STATUS: EVIDENCE-LED  |  LOCAL-FIRST  |  SCOPE-AWARE             │
 └──────────────────────────────────────────────────────────────────┘
-```
+~~~
 
-> **Authorisation required:** Run active checks only against systems you own or have explicit permission to assess. This project is intended for education and authorised security work.
+> **Authorisation required:** Run active checks only against systems you own or have explicit permission to assess.
 
 ## > CAPABILITIES
 
@@ -54,7 +51,7 @@ Web Enumeration X is a Python-based reconnaissance tool for learning, mapping an
 | **Subdomain discovery** | Tests supplied subdomain labels using DNS resolution. |
 | **TCP port checks** | Performs bounded TCP-connect checks against a curated common-port list. |
 | **HTTP / HTTPS inspection** | Records response status, selected headers and content type. |
-| **Technology indicators** | Uses simple response-header and HTML clues to suggest technologies. |
+| **Technology indicators** | Uses response-header and HTML clues to suggest technologies. |
 | **Security headers** | Reports the presence or absence of selected HTTP security headers. |
 | **TLS certificate** | Inspects the certificate and expiry on standard HTTPS port 443. |
 | **Directory discovery** | Optionally checks a user-supplied list of paths. |
@@ -75,38 +72,36 @@ All displayed scan values are derived from scanner output or saved local history
 
 **Requirements:** Python 3.10 or newer and Git.
 
-```powershell
-git clone --branch feature/web-dashboard-upgrade --single-branch https://github.com/jungtilan14/WEB-ENUMERATION.git WEB-ENUMERATION-X
-cd WEB-ENUMERATION-X
+~~~powershell
+git clone --recurse-submodules https://github.com/jungtilan14/WEB-ENUMERATION.git
+cd WEB-ENUMERATION
 
 python -m venv .venv
-..venvScriptsActivate.ps1
+.\.venv\Scripts\Activate.ps1
 
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 
 python -m streamlit run app.py
-```
+~~~
 
-Open the local address printed by Streamlit, normally:
-
-http://localhost:8501
+Open the local address printed by Streamlit, normally http://localhost:8501.
 
 ### Update an existing clone
 
-```powershell
-git pull origin feature/web-dashboard-upgrade
+~~~powershell
+git pull origin master
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
-```
+~~~
 
-Your local scan history is stored in web_enum_history.sqlite3. Keep this file when updating if you want to preserve saved assessments. It is local application data and should not be committed to a public repository.
+Your local scan history is stored in web_enum_history.sqlite3. Keep this file when updating if you want to preserve saved assessments. It is local application data and should not be committed to the public repository.
 
 ## > QUICK START // LINUX / MACOS
 
-```bash
-git clone --branch feature/web-dashboard-upgrade --single-branch https://github.com/jungtilan14/WEB-ENUMERATION.git WEB-ENUMERATION-X
-cd WEB-ENUMERATION-X
+~~~bash
+git clone --recurse-submodules https://github.com/jungtilan14/WEB-ENUMERATION.git
+cd WEB-ENUMERATION
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -115,11 +110,11 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 
 python -m streamlit run app.py
-```
+~~~
 
 ## > PROJECT STRUCTURE
 
-```text
+~~~text
 WEB-ENUMERATION/
 ├── app.py
 ├── theme.py
@@ -129,44 +124,32 @@ WEB-ENUMERATION/
 │   ├── storage.py
 │   ├── reporting.py
 │   └── modules/
-│       ├── dns_enum.py
-│       ├── port_scan.py
-│       ├── web_checks.py
-│       └── tls_check.py
 ├── ui/
-│   ├── boot.py
-│   ├── cards.py
-│   ├── findings.py
-│   ├── history.py
-│   ├── radar.py
-│   ├── results.py
-│   ├── terminal.py
-│   └── topology.py
 ├── tests/
+├── .streamlit/
 └── .github/
-    └── workflows/
-```
+~~~
 
 ## > TESTS
 
 Run the automated test suite from the project root:
 
-```powershell
+~~~powershell
 python -m pytest -q
-```
+~~~
 
-The tests cover core target validation, reporting escaping, topology labels and history presentation. Passing automated tests does not replace manual testing against a controlled environment.
+Passing automated tests does not replace manual testing against a controlled environment.
 
 ## > SCOPE / SAFETY / LIMITATIONS
 
 - Use only on assets you own or have explicit written permission to assess.
-- Confirm the permitted domains, IP ranges, timing and allowed modules before scanning.
+- Confirm permitted domains, IP ranges, timing and allowed modules before scanning.
 - The tool does not exploit vulnerabilities, brute-force credentials, bypass authentication or attempt stealth.
 - TCP results are connect observations, not a complete port inventory or proof of vulnerability.
-- The topology distinguishes target-level port observations from per-host DNS relationships; it does not claim that each port was independently tested on every resolved IP.
+- The topology distinguishes target-level port observations from per-host DNS relationships.
 - Technology identification is heuristic and may be incomplete or incorrect.
 - Missing security headers are review prompts, not automatic vulnerability findings.
-- Subdomain discovery is limited to the labels supplied by the operator.
+- Subdomain discovery is limited to labels supplied by the operator.
 - TLS inspection currently checks standard HTTPS port 443.
 - Directory discovery only tests the supplied path list and reports selected response statuses.
 - Scan history is stored locally; protect the machine and exported reports accordingly.
@@ -175,13 +158,17 @@ The tests cover core target validation, reporting escaping, topology labels and 
 
 Scan results are stored in a local SQLite database. HTML report fields and custom HTML elements escape target-controlled text before rendering. JSON evidence preserves structured scan output. Do not publish reports containing information you are not authorised to disclose.
 
-## > CONTRIBUTING
+## > PROPRIETARY LICENSE / PERMISSION REQUESTS
 
-Issues, suggestions and pull requests are welcome. Please include:
-1. A clear description of the change.
-2. Reproduction steps for bug reports.
-3. Test results where relevant.
-4. Confirmation that new active checks remain bounded and intended for authorised use.
+**Web Enumeration X is proprietary, source-available software.** The public repository allows visitors to inspect the source and download a copy for review and evaluation. It does not grant permission to use, copy, modify, adapt, redistribute, sublicense, commercially exploit, deploy as part of another service, or integrate the software into another system.
+
+All rights are reserved by the copyright holder, except for rights that cannot be restricted under applicable law. No licence is granted by implication, estoppel or otherwise.
+
+For permission to integrate, modify, redistribute or otherwise use this software beyond viewing the public source, contact the repository owner through the [GitHub profile](https://github.com/jungtilan14) and obtain written permission **before** doing so.
+
+Third-party packages and the SecLists submodule remain subject to their own respective licences and terms. This proprietary notice does not replace or override those third-party licences.
+
+See the repository's LICENSE file for the full notice.
 
 ---
 
