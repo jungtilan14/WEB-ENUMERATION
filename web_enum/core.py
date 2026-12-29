@@ -27,7 +27,7 @@ class ScanConfig:
 
 def normalize_target(value):
     raw=value.strip()
-    if not raw or any(ch in raw for ch in "\\r\\n\\t"): raise ValueError("Invalid target")
+    if not raw or any(ch in raw for ch in "\r\n\t"): raise ValueError("Invalid target")
     parsed=urlparse(raw if "://" in raw else "https://"+raw)
     if parsed.scheme not in ("http","https") or not parsed.hostname: raise ValueError("Enter a valid domain, IP, or HTTP(S) URL")
     if parsed.username or parsed.password: raise ValueError("Credentials in target URLs are not allowed")
@@ -54,7 +54,7 @@ def run_scan(config:ScanConfig,event_callback=None):
     _emit(event_callback,"resolve",f"Target resolved to {len(result['resolved_ips'])} address(es).",count=len(result["resolved_ips"]))
     jobs=[]
     if config.dns: jobs.append(("dns","DNS record collection",lambda:dns_records(host,timeout)))
-    if config.subdomains: jobs.append(("subdomains","Subdomain discovery",lambda:find_subdomains(host,timeout,workers,config.subdomain_wordlist,progress_callback=lambda done,total,name:_emit(event_callback,"subdomain_progress",f"DNS label tested: {name} ({done}/{total})",done=done,total=total))))
+    if config.subdomains: jobs.append(("subdomains","Subdomain discovery",lambda:find_subdomains(host,timeout,workers,config.subdomain_wordlist,progress_callback=lambda done,total,name:_emit(event_callback,"subdomain_progress",f"DNS label tested: {name} ({done}/{total})",done=done,total=total)))
     if config.ports: jobs.append(("ports","Common TCP port checks",lambda:scan_common_ports(host,timeout,workers,progress_callback=lambda done,total,port,found:_emit(event_callback,"port_progress",f"TCP port {port} checked ({done}/{total})",done=done,total=total,port=port,open=bool(found)))))
     if config.http: jobs.append(("http","HTTP / HTTPS inspection",lambda:inspect_web(base,timeout)))
     if config.paths: jobs.append(("paths","Directory discovery",lambda:discover_paths(base,config.wordlist or [],timeout,min(workers,4))))

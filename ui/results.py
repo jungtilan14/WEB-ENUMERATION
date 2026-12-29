@@ -1,3 +1,4 @@
+import html
 import streamlit as st
 from ui.topology import build_topology_dot
 from ui.findings import build_findings,render_findings_html
@@ -31,7 +32,14 @@ def render_results(results):
             for item in ports: counts[item.get("service","unknown")]=counts.get(item.get("service","unknown"),0)+1
             st.bar_chart(counts,color="#39ff88")
             st.markdown("**Open TCP endpoints**")
-            st.dataframe(ports,use_container_width=True,hide_index=True)
+            rows=[]
+            for item in ports:
+                port=html.escape(str(item.get("port","")))
+                service=html.escape(str(item.get("service","unknown")))
+                state=html.escape(str(item.get("state","observed")))
+                rows.append(f'<tr><td>{port}</td><td><span class="service-badge">{service}</span></td><td class="status-ok">{state.upper()}</td></tr>')
+            table='<table class="service-table"><thead><tr><th>PORT</th><th>SERVICE</th><th>STATE</th></tr></thead><tbody>'+"".join(rows)+'</tbody></table>'
+            st.markdown(table,unsafe_allow_html=True)
         else: st.info("No open ports were returned by the selected TCP checks. This is not a complete port inventory.")
     with tabs[2]:
         web=results.get("http",{}); a,b,c=st.columns(3)
