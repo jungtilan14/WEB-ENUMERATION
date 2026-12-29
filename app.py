@@ -97,6 +97,7 @@ elif page=="New assessment":
             events=[]
             terminal=st.empty()
             stagebar=st.empty()
+            activebar=st.empty()
             counters=st.empty()
             selected_stages=len(plan)
             completed=set()
@@ -104,9 +105,16 @@ elif page=="New assessment":
                 events.append(event)
                 et=event.get("type")
                 stage=event.get("stage")
-                if et in ("stage_complete","stage_skipped") and stage: completed.add(stage)
+                if et in ("stage_complete","stage_skipped") and stage:
+                    completed.add(stage)
+                    activebar.empty()
+                elif et=="stage_start":
+                    activebar.progress(0.0,text=f"ACTIVE MODULE: {event.get('message','')}")
+                elif et in ("port_progress","subdomain_progress") and event.get("total"):
+                    fraction=min(event.get("done",0)/max(1,event.get("total",1)),1.0)
+                    activebar.progress(fraction,text=f"ACTIVE MODULE: {event.get('done',0)} / {event.get('total',0)} checks completed")
                 terminal.markdown(render_event_terminal(events),unsafe_allow_html=True)
-                stagebar.progress(min(len(completed)/max(1,selected_stages),1.0),text=f"Completed stages: {len(completed)} / {selected_stages}")
+                stagebar.progress(min(len(completed)/max(1,selected_stages),1.0),text=f"Completed modules: {len(completed)} / {selected_stages}")
                 latest=event.get("message","")
                 open_count=sum(1 for item in events if item.get("type")=="port_progress" and item.get("open"))
                 counters.caption(f"LIVE EVENT: {latest} | OPEN PORTS OBSERVED: {open_count}")

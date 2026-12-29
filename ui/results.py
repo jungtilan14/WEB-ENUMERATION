@@ -12,7 +12,8 @@ def render_results(results):
     tabs=st.tabs(["NETWORK MAP","PORTS & SERVICES","WEB INTELLIGENCE","SECURITY POSTURE","RAW EVIDENCE"])
     with tabs[0]:
         st.markdown("**Observed network relationships**")
-        st.graphviz_chart(build_topology_dot(results),use_container_width=True)
+        st.caption("Solid links show DNS resolution. Dashed links show subdomain-to-address matches and target-level port checks; ports have not been independently attributed to each IP.")
+        st.graphviz_chart(build_topology_dot(results),use_container_width=True,height=520)
         if not results.get("resolved_ips"): st.info("No IP addresses resolved for this target. The topology contains no downstream host nodes.")
         left,right=st.columns(2)
         with left:
