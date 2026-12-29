@@ -1,0 +1,11 @@
+import html,json
+from ui.findings import build_findings,render_findings_html
+def build_html_report(results):
+    target=html.escape(str(results.get("target","unknown"))); completed=html.escape(str(results.get("completed_at","Not recorded")))
+    summary=results.get("summary",{})
+    cards="".join(f"<div class='metric'><b>{html.escape(str(k.replace('_',' ').title()))}</b><strong>{html.escape(str(v))}</strong></div>" for k,v in summary.items())
+    payload=html.escape(json.dumps(results,indent=2,ensure_ascii=True))
+    findings=render_findings_html(build_findings(results))
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Enumeration X Assessment</title><style>
+    *{{box-sizing:border-box}}body{{font:13px 'Consolas',monospace;background:#05080d;color:#e7f2f7;margin:0;padding:30px}}main{{max-width:1180px;margin:auto}}header,section{{background:#0a111a;border:1px solid #203343;padding:22px;margin:14px 0}}h1{{font:700 24px Arial;color:#39ff88}}h2{{font:600 15px Arial;color:#22d3ee}}.muted{{color:#8296a5}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}}.metric{{background:#0e1925;border:1px solid #203747;padding:13px}}.metric strong{{display:block;font-size:22px;color:#39ff88;margin-top:8px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#03070b;border:1px solid #203343;padding:16px;line-height:1.5}}.finding{{border:1px solid #203747;border-left:3px solid #22d3ee;padding:12px;margin:8px 0}}.finding.warn{{border-left-color:#ffbf47}}.finding.critical{{border-left-color:#ff5577}}.finding-title{{font-weight:bold;margin:6px 0}}.finding-body{{color:#9db0bb;line-height:1.6}}
+    </style></head><body><main><header><div class="muted">WEB ENUMERATION X / AUTHORISED ASSESSMENT</div><h1>SECURITY RECONNAISSANCE REPORT</h1><p>Target: {target}</p><p class="muted">Completed: {completed}</p></header><section><h2>ASSESSMENT SUMMARY</h2><div class="grid">{cards}</div></section><section><h2>PRIORITISED OBSERVATIONS</h2>{findings}</section><section><h2>FULL EVIDENCE (JSON)</h2><pre>{payload}</pre></section><p class="muted">Use only within approved scope. Observations are not a definitive vulnerability verdict.</p></main></body></html>'''
