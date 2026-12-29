@@ -105,7 +105,7 @@ elif page=="New assessment":
                 events.append(event)
                 et=event.get("type")
                 stage=event.get("stage")
-                if et in ("stage_complete","stage_skipped") and stage:
+                if et in ("stage_complete","stage_skipped","stage_error") and stage:
                     completed.add(stage)
                     activebar.empty()
                 elif et=="stage_start":
