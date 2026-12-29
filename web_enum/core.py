@@ -55,6 +55,7 @@ def _resolve(host: str) -> list[str]:
 
 def run_scan(config: ScanConfig) -> dict:
     host, base = normalize_target(config.target)
+    parsed_target = urlparse(base)
     workers = max(1, min(int(config.max_workers), 12))
     timeout = max(1, min(int(config.timeout), 10))
     start = time.time()
@@ -75,10 +76,10 @@ def run_scan(config: ScanConfig) -> dict:
         jobs.append(("http", lambda: inspect_web(base, timeout)))
     if config.paths:
         jobs.append(("paths", lambda: discover_paths(base, config.wordlist or [], timeout, min(workers, 4))))
-    if config.tls and (parsed_port := urlparse(base).port) in (None, 443):
+    if config.tls and parsed_target.scheme == "https" and parsed_target.port in (None, 443):
         jobs.append(("tls", lambda: inspect_tls(host, timeout)))
     elif config.tls:
-        result["errors"].append("TLS inspection currently supports standard HTTPS port 443 only.")
+        result["errors"].append("TLS certificate inspection requires an HTTPS target on standard port 443.")
     for key, operation in jobs:
         try:
             result[key] = operation()
