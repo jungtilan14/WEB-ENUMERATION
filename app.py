@@ -145,7 +145,9 @@ elif page=="Scan history":
     a,b,c,d=st.columns(4)
     a.metric("SCANS",totals["scans"]); b.metric("TARGETS",totals["targets"]); c.metric("OPEN PORT OBSERVATIONS",totals["open_ports"]); d.metric("RESOLVED IP OBSERVATIONS",totals["resolved_ips"])
     rows=recent_scans(100)
-    if rows: st.dataframe(rows,use_container_width=True,hide_index=True)
+    if rows:
+        from ui.history import _format_history
+        st.dataframe(_format_history(rows),use_container_width=True,hide_index=True)
     else: st.info("No local assessment history is available yet.")
 else:
     st.markdown('<div class="kicker">[ REFERENCE ] / PLATFORM & SAFETY</div><div class="section-title">About Web Enumeration X</div>',unsafe_allow_html=True)
