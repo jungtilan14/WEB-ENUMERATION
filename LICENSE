@@ -1,0 +1,36 @@
+PROPRIETARY SOFTWARE LICENSE AND ALL RIGHTS RESERVED
+
+Copyright (c) 2026 jungtilan14
+
+Web Enumeration X, including its source code, application structure, original user interface, documentation, and original project assets (the "Software"), is proprietary software.
+
+1. OWNERSHIP
+All rights, title, and interest in the Software remain with the copyright holder, except for third-party components which remain subject to their respective owners' licences and terms.
+
+2. PUBLIC REPOSITORY ACCESS
+The Software is published in a public repository so that visitors may view and inspect its source code and download a copy for review and evaluation. Public availability does not grant a general licence to use the Software.
+
+3. RESTRICTIONS
+Unless the copyright holder gives prior written permission, you may not:
+- use or execute the Software for operational, personal, educational, commercial, or other purposes beyond viewing and evaluating the publicly available source;
+- copy, modify, adapt, translate, or create derivative works from the Software;
+- redistribute, sublicense, sell, rent, lease, or otherwise make the Software available to others;
+- incorporate or integrate the Software or any substantial portion of it into another product, service, repository, or system;
+- remove or alter copyright, attribution, or proprietary notices.
+
+4. PERMISSION REQUESTS
+To request permission to use, modify, integrate, or redistribute the Software, contact the repository owner through:
+https://github.com/jungtilan14
+
+Permission must be granted in writing before the relevant use begins. The copyright holder may grant or refuse permission and may set additional conditions.
+
+5. THIRD-PARTY COMPONENTS
+Third-party dependencies, bundled resources, and submodules (including SecLists) are not owned by the copyright holder and are governed by their own separate licences and terms. This notice does not restrict rights independently granted by those third-party licences.
+
+6. NO WARRANTY
+To the maximum extent permitted by applicable law, the Software is provided "AS IS", without warranties or conditions of any kind, express or implied. The copyright holder is not liable for claims or damages arising from use of the Software, to the extent permitted by law.
+
+7. NO IMPLIED LICENCE
+Except for the limited ability to view and download the public source for review and evaluation described above, no rights or licences are granted by implication, estoppel, or otherwise.
+
+All rights reserved.
