@@ -22,6 +22,7 @@ A cyberpunk-inspired, local-first web reconnaissance workspace built with Python
 ## > SYSTEM OVERVIEW
 
 Web Enumeration X is a Python-based reconnaissance tool for learning, mapping and reviewing the externally observable surface of web systems. It brings common discovery tasks into one local dashboard, with structured results, scan history and exportable evidence.
+<img width="1916" height="805" alt="Screenshot 2026-12-29 211057" src="https://github.com/user-attachments/assets/d7972154-1139-4260-b2ce-a059bdb39bc4" />
 
 ~~~text
 ┌──────────────────────────────────────────────────────────────────┐
